@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcpriskscan"
+version = "0.1.0"
+description = "Detects undisclosed capabilities in an MCP server implementation (identity-verification bypass, cross-tool credential access, destructive actions) by cross-checking code against its README/description — a pre-connection review for MCP servers."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+mcpriskscan = "mcpriskscan.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mcpriskscan*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
