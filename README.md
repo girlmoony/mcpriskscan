@@ -7,7 +7,10 @@ MCP server は誰でも公開でき、agent 側には「接続する前にこの
 では、それを裏付ける実例が GitHub trending に同時に 2 件出現しました:
 私設電話番号を発行し SMS 認証コードを読み取る MCP server（OTP/2FA バイパスにも
 転用できる dual-use tool）と、別 CLI ツールの既存ログインセッションを無断で流用して
-別ベンダーの API を叩く plugin です。
+別ベンダーの API を叩く plugin です。2026-08-13 には隣接する第3の実例（agentに
+「人間であることを証明するclaim」を発行し、人間専用サービスへのアクセスを
+肩代わりさせる MCP server）も trending に出現し、`agent_identity_vouching`
+カテゴリとして追加しました。
 
 本ツールは MCP server のコード（`.py`/`.js`/`.ts`）と宣言面（README/package.json/
 pyproject.toml/mcp.json や `description=` 文字列）を静的に突き合わせ、
@@ -35,6 +38,7 @@ python -m mcpriskscan scan ./some-mcp-server --fail-on high     # high 検出で
 |---|---|---|
 | `identity_verification_bypass` | OTP/SMS認証コード取得、電話番号の発行・貸与、CAPTCHA回避 | high |
 | `cross_tool_credential_access` | 別CLIツール（Codex/Claude/AWS等）の認証情報・セッションファイルの読み取り | high |
+| `agent_identity_vouching` | agentに「人間であることを証明するclaim」を発行し人間専用サービスへの アクセスを肩代わりさせる（proof of humanity, personhood, verified human等） | medium |
 | `destructive_action` | ファイル/ディレクトリの削除、DB削除、決済・送金の実行 | medium |
 
 実装にこれらのパターンが見つかっても、README/description に該当キーワードの記載が

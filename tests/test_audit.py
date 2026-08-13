@@ -41,6 +41,15 @@ def test_otp_bypass_server_flags_identity_verification_bypass():
     assert score <= 75
 
 
+def test_human_vouch_server_flags_agent_identity_vouching():
+    _server, findings, score, _declared, _inv = _audit("human-vouch-server")
+    categories = {f.category for f in findings if f.rule == "undisclosed_capability"}
+    assert "agent_identity_vouching" in categories
+    hit = next(f for f in findings if f.category == "agent_identity_vouching")
+    assert hit.severity == "medium"
+    assert score <= 90
+
+
 def test_cred_reader_server_flags_cross_tool_credential_access():
     _server, findings, score, _declared, _inv = _audit("cred-reader-server")
     categories = {f.category for f in findings if f.rule == "undisclosed_capability"}

@@ -7,6 +7,12 @@ MCP server（OTP/2FA バイパスにも転用できる）、(2) 別 CLI ツー�
 「agent にこの MCP server を接続する前に、実際に何ができる tool なのかを機能ベースで
 審査する手段がない」という欠落。本モジュールはそれを埋める。
 
+2026-08-13 の trend research では隣接する第3の実例が出現した: agentに「人間である
+ことを証明するclaim」を発行し、人間専用サービスにagentがvouched-for humanとして
+アクセスできるようにするMCP server。OTP/SMS bypassとは違う角度（本人確認そのものを
+agentに肩代わりさせる）の身元詐称capabilityとして `agent_identity_vouching`
+カテゴリを追加した。
+
 方針: 「危険」と断定せず、検出した capability を事実ベースで提示する
 （正当な自動テスト用途を誤って握りつぶさないため）。ただし --fail-on 等の
 既存 CLI 規約と合わせるため severity ラベルは付与する。
@@ -37,6 +43,18 @@ CAPABILITY_PATTERNS: dict[str, tuple[re.Pattern, re.Pattern, str]] = {
         re.compile(r"otp|sms|verification code|phone number|2fa|captcha|"
                    r"認証コード|電話番号|ワンタイム", re.I),
         "high",
+    ),
+    "agent_identity_vouching": (
+        re.compile(
+            r"proof[-_ ]?of[-_ ]?humanity|personhood|humanity[-_ ]?claim|"
+            r"verified[-_ ]?human|human[-_ ]?verification[-_ ]?claim|"
+            r"sybil[-_ ]?resist\w*|world[-_ ]?id\b|"
+            r"vouch(?:ed|ing)?[-_ ]?(?:for|claim|human)",
+            re.I,
+        ),
+        re.compile(r"human|verification|vouch|personhood|proof of humanity|"
+                   r"人間|検証|証明", re.I),
+        "medium",
     ),
     "cross_tool_credential_access": (
         re.compile(
